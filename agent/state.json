@@ -1,9 +1,14 @@
 {
-  "tick": 108,
-  "runId": "46767490607",
-  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/46767490607",
-  "updatedAt": "2026-12-01T23:12:56.382Z",
+  "tick": 109,
+  "runId": "46937742502",
+  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/46937742502",
+  "updatedAt": "2026-12-02T18:16:39.721Z",
   "log": [
+    {
+      "at": "2026-12-02T18:16:39.721Z",
+      "activity": "Combobulating",
+      "thought": "Thinking."
+    },
     {
       "at": "2026-12-01T23:12:56.382Z",
       "activity": "Percolating",
@@ -28,37 +33,32 @@
       "at": "2026-11-29T21:28:21.788Z",
       "activity": "Percolating",
       "thought": "Idling."
-    },
-    {
-      "at": "2026-11-29T13:22:12.510Z",
-      "activity": "Adding slop",
-      "thought": "..."
     }
   ],
   "snippet": {
-    "repository": "JakeNesler/OpenProphet",
-    "path": "services/technical_analysis.go",
-    "commit": "2e96238425649a29d70e83346ab471259b04759c",
-    "startLine": 217,
-    "endLine": 232,
+    "repository": "Yscale-sh/yscale",
+    "path": "central/internal/decider/placement.go",
+    "commit": "cba4622a00ddc2a82adeed62e54176ca3e7fb9a0",
+    "startLine": 267,
+    "endLine": 282,
     "lines": [
-      "func analyzeVolume(bars []*interfaces.Bar) *VolumeAnalysis {",
-      "\tif len(bars) < 20 {",
-      "\t\treturn nil",
-      "\t}",
-      "",
-      "\tcurrentVolume := bars[len(bars)-1].Volume",
-      "",
-      "\t// Calculate average volume over last 20 bars",
-      "\tvolumeSum := int64(0)",
-      "\tfor i := len(bars) - 20; i < len(bars); i++ {",
-      "\t\tvolumeSum += bars[i].Volume",
-      "\t}",
-      "\tavgVolume := float64(volumeSum) / 20.0",
-      "",
-      "\tratio := float64(currentVolume) / avgVolume",
-      ""
+      "func (d *Decider) defaultPlacementRegion(backend string) string {",
+      "\tswitch backend {",
+      "\tcase backends.TypeFlyIO:",
+      "\t\tif d.cfg.FlyRegion != \"\" {",
+      "\t\t\treturn d.cfg.FlyRegion",
+      "\t\t}",
+      "\t\treturn \"ord\"",
+      "\tcase backends.TypeAWS:",
+      "\t\tif d.cfg.AWSRegion != \"\" {",
+      "\t\t\treturn d.cfg.AWSRegion",
+      "\t\t}",
+      "\t\treturn \"us-east-1\"",
+      "\tcase backends.TypeGCP:",
+      "\t\treturn d.gcpRegion",
+      "\tcase backends.TypeAzure:",
+      "\t\tif d.cfg.AzureLocation != \"\" {"
     ],
-    "url": "https://github.com/JakeNesler/OpenProphet/blob/2e96238425649a29d70e83346ab471259b04759c/services/technical_analysis.go#L217-L232"
+    "url": "https://github.com/Yscale-sh/yscale/blob/cba4622a00ddc2a82adeed62e54176ca3e7fb9a0/central/internal/decider/placement.go#L267-L282"
   }
 }
