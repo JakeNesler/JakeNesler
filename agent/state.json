@@ -1,9 +1,14 @@
 {
-  "tick": 109,
-  "runId": "46937742502",
-  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/46937742502",
-  "updatedAt": "2026-12-02T18:16:39.721Z",
+  "tick": 110,
+  "runId": "47190968610",
+  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/47190968610",
+  "updatedAt": "2026-12-03T19:59:47.826Z",
   "log": [
+    {
+      "at": "2026-12-03T19:59:47.826Z",
+      "activity": "Deslopping",
+      "thought": "..."
+    },
     {
       "at": "2026-12-02T18:16:39.721Z",
       "activity": "Combobulating",
@@ -28,37 +33,32 @@
       "at": "2026-11-30T02:57:40.551Z",
       "activity": "Combobulating",
       "thought": "Thinking."
-    },
-    {
-      "at": "2026-11-29T21:28:21.788Z",
-      "activity": "Percolating",
-      "thought": "Idling."
     }
   ],
   "snippet": {
-    "repository": "Yscale-sh/yscale",
-    "path": "central/internal/decider/placement.go",
-    "commit": "cba4622a00ddc2a82adeed62e54176ca3e7fb9a0",
-    "startLine": 267,
-    "endLine": 282,
+    "repository": "JakeNesler/OpenProphet",
+    "path": "services/technical_analysis.go",
+    "commit": "2e96238425649a29d70e83346ab471259b04759c",
+    "startLine": 248,
+    "endLine": 263,
     "lines": [
-      "func (d *Decider) defaultPlacementRegion(backend string) string {",
-      "\tswitch backend {",
-      "\tcase backends.TypeFlyIO:",
-      "\t\tif d.cfg.FlyRegion != \"\" {",
-      "\t\t\treturn d.cfg.FlyRegion",
+      "func generateSignal(result *AnalysisResult) (string, float64) {",
+      "\tsignals := make(map[string]int)",
+      "\tconfidence := 0.0",
+      "",
+      "\t// Price vs SMA signals",
+      "\tif result.SMA20 > 0 {",
+      "\t\tif result.CurrentPrice > result.SMA20 {",
+      "\t\t\tsignals[\"buy\"]++",
+      "\t\t\tconfidence += 15",
+      "\t\t} else {",
+      "\t\t\tsignals[\"sell\"]++",
+      "\t\t\tconfidence += 15",
       "\t\t}",
-      "\t\treturn \"ord\"",
-      "\tcase backends.TypeAWS:",
-      "\t\tif d.cfg.AWSRegion != \"\" {",
-      "\t\t\treturn d.cfg.AWSRegion",
-      "\t\t}",
-      "\t\treturn \"us-east-1\"",
-      "\tcase backends.TypeGCP:",
-      "\t\treturn d.gcpRegion",
-      "\tcase backends.TypeAzure:",
-      "\t\tif d.cfg.AzureLocation != \"\" {"
+      "\t}",
+      "",
+      "\tif result.SMA50 > 0 {"
     ],
-    "url": "https://github.com/Yscale-sh/yscale/blob/cba4622a00ddc2a82adeed62e54176ca3e7fb9a0/central/internal/decider/placement.go#L267-L282"
+    "url": "https://github.com/JakeNesler/OpenProphet/blob/2e96238425649a29d70e83346ab471259b04759c/services/technical_analysis.go#L248-L263"
   }
 }
