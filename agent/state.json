@@ -1,9 +1,14 @@
 {
-  "tick": 112,
-  "runId": "47408478703",
-  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/47408478703",
-  "updatedAt": "2026-12-04T19:27:48.488Z",
+  "tick": 113,
+  "runId": "47465360198",
+  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/47465360198",
+  "updatedAt": "2026-12-05T02:05:15.994Z",
   "log": [
+    {
+      "at": "2026-12-05T02:05:15.994Z",
+      "activity": "Combobulating",
+      "thought": "Thinking."
+    },
     {
       "at": "2026-12-04T19:27:48.488Z",
       "activity": "Percolating",
@@ -28,34 +33,31 @@
       "at": "2026-12-01T23:12:56.382Z",
       "activity": "Percolating",
       "thought": "Idling."
-    },
-    {
-      "at": "2026-12-01T04:14:36.950Z",
-      "activity": "Adding slop",
-      "thought": "..."
     }
   ],
   "snippet": {
-    "repository": "JakeNesler/OpenProphet",
-    "path": "services/technical_analysis.go",
-    "commit": "2e96238425649a29d70e83346ab471259b04759c",
-    "startLine": 60,
-    "endLine": 72,
+    "repository": "Yscale-sh/yscale",
+    "path": "agent/internal/agent/pending_pod_constraints.go",
+    "commit": "cba4622a00ddc2a82adeed62e54176ca3e7fb9a0",
+    "startLine": 86,
+    "endLine": 100,
     "lines": [
-      "func CalculateSMA(bars []*interfaces.Bar, period int) float64 {",
-      "\tif len(bars) < period {",
-      "\t\treturn 0",
+      "func knownBurstSelector(key string) bool {",
+      "\tswitch key {",
+      "\tcase workload.LabelBurstNode,",
+      "\t\tk8sv1.LabelNvidiaGPUPresent,",
+      "\t\tk8sv1.LabelGPUKind,",
+      "\t\tk8sv1.LabelGPUCount,",
+      "\t\tk8sv1.LabelProviderClass,",
+      "\t\tk8sv1.LabelRegion,",
+      "\t\tcorev1.LabelOSStable,",
+      "\t\tcorev1.LabelArchStable:",
+      "\t\treturn true",
+      "\tdefault:",
+      "\t\treturn false",
       "\t}",
-      "",
-      "\tsum := 0.0",
-      "\tstart := len(bars) - period",
-      "\tfor i := start; i < len(bars); i++ {",
-      "\t\tsum += bars[i].Close",
-      "\t}",
-      "",
-      "\treturn sum / float64(period)",
       "}"
     ],
-    "url": "https://github.com/JakeNesler/OpenProphet/blob/2e96238425649a29d70e83346ab471259b04759c/services/technical_analysis.go#L60-L72"
+    "url": "https://github.com/Yscale-sh/yscale/blob/cba4622a00ddc2a82adeed62e54176ca3e7fb9a0/agent/internal/agent/pending_pod_constraints.go#L86-L100"
   }
 }
