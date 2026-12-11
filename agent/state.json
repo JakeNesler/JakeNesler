@@ -1,9 +1,14 @@
 {
-  "tick": 127,
-  "runId": "48694615505",
-  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/48694615505",
-  "updatedAt": "2026-12-11T02:00:19.729Z",
+  "tick": 128,
+  "runId": "48843999068",
+  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/48843999068",
+  "updatedAt": "2026-12-11T18:08:59.491Z",
   "log": [
+    {
+      "at": "2026-12-11T18:08:59.491Z",
+      "activity": "Percolating",
+      "thought": "Idling."
+    },
     {
       "at": "2026-12-11T02:00:19.729Z",
       "activity": "Adding slop",
@@ -28,36 +33,29 @@
       "at": "2026-12-08T19:48:05.499Z",
       "activity": "Adding slop",
       "thought": "..."
-    },
-    {
-      "at": "2026-12-08T07:40:41.618Z",
-      "activity": "Deslopping",
-      "thought": "..."
     }
   ],
   "snippet": {
-    "repository": "Yscale-sh/yscale",
-    "path": "central/internal/decider/placement.go",
-    "commit": "cba4622a00ddc2a82adeed62e54176ca3e7fb9a0",
-    "startLine": 422,
-    "endLine": 436,
+    "repository": "JakeNesler/OpenProphet",
+    "path": "services/technical_analysis.go",
+    "commit": "2e96238425649a29d70e83346ab471259b04759c",
+    "startLine": 60,
+    "endLine": 72,
     "lines": [
-      "func gpuAdmissionRefusalReason(err error, backend string, gpu *backends.GPUSpec) (string, bool) {",
-      "\tswitch {",
-      "\tcase errors.Is(err, errGPUPriceCapNotFinite):",
-      "\t\treturn \"\", false",
-      "\tcase errors.Is(err, errGPUPriceCapExceeded), errors.Is(err, errAWSGPUPriceUnverifiable):",
-      "\t\t// Both are the per-GPU ceiling refusing the placement: one because the",
-      "\t\t// resolved price is over it, the other because no price central trusts",
-      "\t\t// can prove it is under it.",
-      "\t\treturn state.PlacementRejectPriceAboveMaxHourly, true",
+      "func CalculateSMA(bars []*interfaces.Bar, period int) float64 {",
+      "\tif len(bars) < period {",
+      "\t\treturn 0",
       "\t}",
-      "\tif gpu == nil {",
-      "\t\treturn state.PlacementRejectSKUNotSupported, true",
+      "",
+      "\tsum := 0.0",
+      "\tstart := len(bars) - period",
+      "\tfor i := start; i < len(bars); i++ {",
+      "\t\tsum += bars[i].Close",
       "\t}",
-      "\treturn gpuShapeRejectionReason(backend, gpu), true",
+      "",
+      "\treturn sum / float64(period)",
       "}"
     ],
-    "url": "https://github.com/Yscale-sh/yscale/blob/cba4622a00ddc2a82adeed62e54176ca3e7fb9a0/central/internal/decider/placement.go#L422-L436"
+    "url": "https://github.com/JakeNesler/OpenProphet/blob/2e96238425649a29d70e83346ab471259b04759c/services/technical_analysis.go#L60-L72"
   }
 }
