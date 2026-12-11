@@ -1,9 +1,14 @@
 {
-  "tick": 126,
-  "runId": "48503087586",
-  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/48503087586",
-  "updatedAt": "2026-12-10T08:17:02.039Z",
+  "tick": 127,
+  "runId": "48694615505",
+  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/48694615505",
+  "updatedAt": "2026-12-11T02:00:19.729Z",
   "log": [
+    {
+      "at": "2026-12-11T02:00:19.729Z",
+      "activity": "Adding slop",
+      "thought": "..."
+    },
     {
       "at": "2026-12-10T08:17:02.039Z",
       "activity": "Deslopping",
@@ -28,37 +33,31 @@
       "at": "2026-12-08T07:40:41.618Z",
       "activity": "Deslopping",
       "thought": "..."
-    },
-    {
-      "at": "2026-12-07T22:08:22.939Z",
-      "activity": "Combobulating",
-      "thought": "Thinking."
     }
   ],
   "snippet": {
-    "repository": "JakeNesler/OpenProphet",
-    "path": "services/technical_analysis.go",
-    "commit": "2e96238425649a29d70e83346ab471259b04759c",
-    "startLine": 248,
-    "endLine": 263,
+    "repository": "Yscale-sh/yscale",
+    "path": "central/internal/decider/placement.go",
+    "commit": "cba4622a00ddc2a82adeed62e54176ca3e7fb9a0",
+    "startLine": 422,
+    "endLine": 436,
     "lines": [
-      "func generateSignal(result *AnalysisResult) (string, float64) {",
-      "\tsignals := make(map[string]int)",
-      "\tconfidence := 0.0",
-      "",
-      "\t// Price vs SMA signals",
-      "\tif result.SMA20 > 0 {",
-      "\t\tif result.CurrentPrice > result.SMA20 {",
-      "\t\t\tsignals[\"buy\"]++",
-      "\t\t\tconfidence += 15",
-      "\t\t} else {",
-      "\t\t\tsignals[\"sell\"]++",
-      "\t\t\tconfidence += 15",
-      "\t\t}",
+      "func gpuAdmissionRefusalReason(err error, backend string, gpu *backends.GPUSpec) (string, bool) {",
+      "\tswitch {",
+      "\tcase errors.Is(err, errGPUPriceCapNotFinite):",
+      "\t\treturn \"\", false",
+      "\tcase errors.Is(err, errGPUPriceCapExceeded), errors.Is(err, errAWSGPUPriceUnverifiable):",
+      "\t\t// Both are the per-GPU ceiling refusing the placement: one because the",
+      "\t\t// resolved price is over it, the other because no price central trusts",
+      "\t\t// can prove it is under it.",
+      "\t\treturn state.PlacementRejectPriceAboveMaxHourly, true",
       "\t}",
-      "",
-      "\tif result.SMA50 > 0 {"
+      "\tif gpu == nil {",
+      "\t\treturn state.PlacementRejectSKUNotSupported, true",
+      "\t}",
+      "\treturn gpuShapeRejectionReason(backend, gpu), true",
+      "}"
     ],
-    "url": "https://github.com/JakeNesler/OpenProphet/blob/2e96238425649a29d70e83346ab471259b04759c/services/technical_analysis.go#L248-L263"
+    "url": "https://github.com/Yscale-sh/yscale/blob/cba4622a00ddc2a82adeed62e54176ca3e7fb9a0/central/internal/decider/placement.go#L422-L436"
   }
 }
