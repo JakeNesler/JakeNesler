@@ -1,9 +1,14 @@
 {
-  "tick": 150,
-  "runId": "50567433012",
-  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/50567433012",
-  "updatedAt": "2026-12-20T01:55:16.830Z",
+  "tick": 151,
+  "runId": "50599962148",
+  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/50599962148",
+  "updatedAt": "2026-12-20T08:07:35.455Z",
   "log": [
+    {
+      "at": "2026-12-20T08:07:35.455Z",
+      "activity": "Adding slop",
+      "thought": "..."
+    },
     {
       "at": "2026-12-20T01:55:16.830Z",
       "activity": "Deslopping",
@@ -28,31 +33,32 @@
       "at": "2026-12-19T10:45:33.393Z",
       "activity": "Deslopping",
       "thought": "..."
-    },
-    {
-      "at": "2026-12-19T05:08:36.739Z",
-      "activity": "Combobulating",
-      "thought": "Thinking."
     }
   ],
   "snippet": {
-    "repository": "JakeNesler/OpenProphet",
-    "path": "services/technical_analysis.go",
-    "commit": "2e96238425649a29d70e83346ab471259b04759c",
-    "startLine": 171,
-    "endLine": 180,
+    "repository": "Yscale-sh/yscale",
+    "path": "central/internal/decider/placement.go",
+    "commit": "cba4622a00ddc2a82adeed62e54176ca3e7fb9a0",
+    "startLine": 294,
+    "endLine": 309,
     "lines": [
-      "func average(values []float64) float64 {",
-      "\tif len(values) == 0 {",
-      "\t\treturn 0",
-      "\t}",
-      "\tsum := 0.0",
-      "\tfor _, v := range values {",
-      "\t\tsum += v",
-      "\t}",
-      "\treturn sum / float64(len(values))",
-      "}"
+      "func (d *Decider) baseReceipt(wl *workload.Workload, opts handlers.PlanOptions,",
+      "\tresources backends.ResourceRequirements) state.PlacementReceipt {",
+      "\treceipt := state.PlacementReceipt{",
+      "\t\tVersion:            state.PlacementReceiptVersion,",
+      "\t\tTenant:             opts.CustomerID,",
+      "\t\tRequestedClusterID: opts.ClusterPlacement.RequestedClusterID,",
+      "\t\tGrantedClusterID:   opts.ClusterPlacement.GrantedClusterID,",
+      "\t\tClusterMode:        opts.ClusterPlacement.Mode,",
+      "\t\tClusterRule:        opts.ClusterPlacement.Rule,",
+      "\t\tClusterRuleVersion: opts.ClusterPlacement.RuleVersion,",
+      "\t\tRequested: state.PlacementRequest{",
+      "\t\t\tCPUMillis: resources.CPUMillis,",
+      "\t\t\tMemoryMB:  resources.MemoryMB,",
+      "\t\t},",
+      "\t\tConstraints: state.PlacementConstraints{",
+      "\t\t\tBackendPin: wl.Spec.Backend,"
     ],
-    "url": "https://github.com/JakeNesler/OpenProphet/blob/2e96238425649a29d70e83346ab471259b04759c/services/technical_analysis.go#L171-L180"
+    "url": "https://github.com/Yscale-sh/yscale/blob/cba4622a00ddc2a82adeed62e54176ca3e7fb9a0/central/internal/decider/placement.go#L294-L309"
   }
 }
