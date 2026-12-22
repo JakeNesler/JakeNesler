@@ -1,9 +1,14 @@
 {
-  "tick": 158,
-  "runId": "50935921519",
-  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/50935921519",
-  "updatedAt": "2026-12-22T00:32:32.319Z",
+  "tick": 159,
+  "runId": "50996117944",
+  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/50996117944",
+  "updatedAt": "2026-12-22T07:03:51.176Z",
   "log": [
+    {
+      "at": "2026-12-22T07:03:51.176Z",
+      "activity": "Adding slop",
+      "thought": "..."
+    },
     {
       "at": "2026-12-22T00:32:32.319Z",
       "activity": "Deslopping",
@@ -28,37 +33,22 @@
       "at": "2026-12-20T22:21:00.055Z",
       "activity": "Deslopping",
       "thought": "..."
-    },
-    {
-      "at": "2026-12-20T18:51:54.654Z",
-      "activity": "Combobulating",
-      "thought": "Thinking."
     }
   ],
   "snippet": {
-    "repository": "JakeNesler/OpenProphet",
-    "path": "services/technical_analysis.go",
-    "commit": "2e96238425649a29d70e83346ab471259b04759c",
-    "startLine": 248,
-    "endLine": 263,
+    "repository": "Yscale-sh/yscale",
+    "path": "central/internal/cost/composite_source.go",
+    "commit": "cba4622a00ddc2a82adeed62e54176ca3e7fb9a0",
+    "startLine": 50,
+    "endLine": 55,
     "lines": [
-      "func generateSignal(result *AnalysisResult) (string, float64) {",
-      "\tsignals := make(map[string]int)",
-      "\tconfidence := 0.0",
-      "",
-      "\t// Price vs SMA signals",
-      "\tif result.SMA20 > 0 {",
-      "\t\tif result.CurrentPrice > result.SMA20 {",
-      "\t\t\tsignals[\"buy\"]++",
-      "\t\t\tconfidence += 15",
-      "\t\t} else {",
-      "\t\t\tsignals[\"sell\"]++",
-      "\t\t\tconfidence += 15",
-      "\t\t}",
+      "func NewCompositeSource(state StateProvisioningSource, lifecycle LifecycleSource) *CompositeSource {",
+      "\treturn &CompositeSource{",
+      "\t\tstate:     state,",
+      "\t\tlifecycle: lifecycle,",
       "\t}",
-      "",
-      "\tif result.SMA50 > 0 {"
+      "}"
     ],
-    "url": "https://github.com/JakeNesler/OpenProphet/blob/2e96238425649a29d70e83346ab471259b04759c/services/technical_analysis.go#L248-L263"
+    "url": "https://github.com/Yscale-sh/yscale/blob/cba4622a00ddc2a82adeed62e54176ca3e7fb9a0/central/internal/cost/composite_source.go#L50-L55"
   }
 }
