@@ -1,9 +1,14 @@
 {
-  "tick": 164,
-  "runId": "51372949221",
-  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/51372949221",
-  "updatedAt": "2026-12-23T15:47:08.394Z",
+  "tick": 165,
+  "runId": "51440432285",
+  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/51440432285",
+  "updatedAt": "2026-12-23T21:19:03.725Z",
   "log": [
+    {
+      "at": "2026-12-23T21:19:03.725Z",
+      "activity": "Combobulating",
+      "thought": "Thinking."
+    },
     {
       "at": "2026-12-23T15:47:08.394Z",
       "activity": "Percolating",
@@ -28,37 +33,22 @@
       "at": "2026-12-22T14:58:58.589Z",
       "activity": "Percolating",
       "thought": "Idling."
-    },
-    {
-      "at": "2026-12-22T07:03:51.176Z",
-      "activity": "Adding slop",
-      "thought": "..."
     }
   ],
   "snippet": {
-    "repository": "JakeNesler/OpenProphet",
-    "path": "services/technical_analysis.go",
-    "commit": "2e96238425649a29d70e83346ab471259b04759c",
-    "startLine": 109,
-    "endLine": 124,
+    "repository": "Yscale-sh/yscale",
+    "path": "central/internal/cost/composite_source.go",
+    "commit": "cba4622a00ddc2a82adeed62e54176ca3e7fb9a0",
+    "startLine": 50,
+    "endLine": 55,
     "lines": [
-      "func CalculateMACD(bars []*interfaces.Bar) *MACDResult {",
-      "\tif len(bars) < 26 {",
-      "\t\treturn nil",
+      "func NewCompositeSource(state StateProvisioningSource, lifecycle LifecycleSource) *CompositeSource {",
+      "\treturn &CompositeSource{",
+      "\t\tstate:     state,",
+      "\t\tlifecycle: lifecycle,",
       "\t}",
-      "",
-      "\tema12 := calculateEMA(bars, 12)",
-      "\tema26 := calculateEMA(bars, 26)",
-      "\tmacdLine := ema12 - ema26",
-      "",
-      "\t// For signal line, we'd need historical MACD values",
-      "\t// Simplified: use recent EMA as approximation",
-      "\tsignalLine := ema12 * 0.85 // simplified",
-      "",
-      "\treturn &MACDResult{",
-      "\t\tMACD:      macdLine,",
-      "\t\tSignal:    signalLine,"
+      "}"
     ],
-    "url": "https://github.com/JakeNesler/OpenProphet/blob/2e96238425649a29d70e83346ab471259b04759c/services/technical_analysis.go#L109-L124"
+    "url": "https://github.com/Yscale-sh/yscale/blob/cba4622a00ddc2a82adeed62e54176ca3e7fb9a0/central/internal/cost/composite_source.go#L50-L55"
   }
 }
