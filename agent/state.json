@@ -1,9 +1,14 @@
 {
-  "tick": 187,
-  "runId": "52637939477",
-  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/52637939477",
-  "updatedAt": "2026-12-29T23:35:27.025Z",
+  "tick": 188,
+  "runId": "52744134323",
+  "runUrl": "https://github.com/JakeNesler/JakeNesler/actions/runs/52744134323",
+  "updatedAt": "2026-12-30T11:52:00.269Z",
   "log": [
+    {
+      "at": "2026-12-30T11:52:00.269Z",
+      "activity": "Percolating",
+      "thought": "Idling."
+    },
     {
       "at": "2026-12-29T23:35:27.025Z",
       "activity": "Adding slop",
@@ -28,37 +33,32 @@
       "at": "2026-12-28T19:00:00.395Z",
       "activity": "Adding slop",
       "thought": "..."
-    },
-    {
-      "at": "2026-12-28T08:05:19.203Z",
-      "activity": "Deslopping",
-      "thought": "..."
     }
   ],
   "snippet": {
-    "repository": "Yscale-sh/yscale",
-    "path": "central/internal/decider/placement.go",
-    "commit": "cba4622a00ddc2a82adeed62e54176ca3e7fb9a0",
-    "startLine": 294,
-    "endLine": 309,
+    "repository": "JakeNesler/OpenProphet",
+    "path": "services/technical_analysis.go",
+    "commit": "2e96238425649a29d70e83346ab471259b04759c",
+    "startLine": 217,
+    "endLine": 232,
     "lines": [
-      "func (d *Decider) baseReceipt(wl *workload.Workload, opts handlers.PlanOptions,",
-      "\tresources backends.ResourceRequirements) state.PlacementReceipt {",
-      "\treceipt := state.PlacementReceipt{",
-      "\t\tVersion:            state.PlacementReceiptVersion,",
-      "\t\tTenant:             opts.CustomerID,",
-      "\t\tRequestedClusterID: opts.ClusterPlacement.RequestedClusterID,",
-      "\t\tGrantedClusterID:   opts.ClusterPlacement.GrantedClusterID,",
-      "\t\tClusterMode:        opts.ClusterPlacement.Mode,",
-      "\t\tClusterRule:        opts.ClusterPlacement.Rule,",
-      "\t\tClusterRuleVersion: opts.ClusterPlacement.RuleVersion,",
-      "\t\tRequested: state.PlacementRequest{",
-      "\t\t\tCPUMillis: resources.CPUMillis,",
-      "\t\t\tMemoryMB:  resources.MemoryMB,",
-      "\t\t},",
-      "\t\tConstraints: state.PlacementConstraints{",
-      "\t\t\tBackendPin: wl.Spec.Backend,"
+      "func analyzeVolume(bars []*interfaces.Bar) *VolumeAnalysis {",
+      "\tif len(bars) < 20 {",
+      "\t\treturn nil",
+      "\t}",
+      "",
+      "\tcurrentVolume := bars[len(bars)-1].Volume",
+      "",
+      "\t// Calculate average volume over last 20 bars",
+      "\tvolumeSum := int64(0)",
+      "\tfor i := len(bars) - 20; i < len(bars); i++ {",
+      "\t\tvolumeSum += bars[i].Volume",
+      "\t}",
+      "\tavgVolume := float64(volumeSum) / 20.0",
+      "",
+      "\tratio := float64(currentVolume) / avgVolume",
+      ""
     ],
-    "url": "https://github.com/Yscale-sh/yscale/blob/cba4622a00ddc2a82adeed62e54176ca3e7fb9a0/central/internal/decider/placement.go#L294-L309"
+    "url": "https://github.com/JakeNesler/OpenProphet/blob/2e96238425649a29d70e83346ab471259b04759c/services/technical_analysis.go#L217-L232"
   }
 }
